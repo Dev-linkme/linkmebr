@@ -61,14 +61,14 @@ const MODO_CONFIG = {
   },
   incremental: {
     titulo:    'Treinamento Incremental',
-    descricao: 'Ingesta as leituras das últimas 24 horas e ajusta o modelo existente com warm start, preservando o conhecimento acumulado. Equivale ao retreino diário automático das 01:00 UTC. Use para forçar uma atualização imediata.',
+    descricao: 'Ingesta as leituras das últimas 24 horas e ajusta o modelo existente a partir dos pesos atuais, treinando apenas sobre as janelas mais recentes. Equivale ao retreino automático das 01:00 UTC. Use para forçar uma atualização imediata.',
     label:     'Incremental (fine-tuning)',
     confirmaTexto: (siloNome: string) =>
-      `Confirmar TREINAMENTO INCREMENTAL para o silo "${siloNome}"?\n\nAs leituras das últimas 24h serão ingestadas e o modelo será ajustado com os pesos atuais como ponto de partida. Duração estimada: 5–15 minutos.`,
+      `Confirmar TREINAMENTO INCREMENTAL para o silo "${siloNome}"?\n\nAs leituras das últimas 24h serão ingestadas e o modelo será ajustado sobre o comportamento mais recente, partindo dos pesos já treinados. Duração estimada: 2–5 minutos.`,
   },
   inferencia: {
     titulo:    'Previsão 24 Horas',
-    descricao: 'Ingesta as leituras das últimas 24 horas e gera a previsão para as próximas 24 horas usando o modelo já treinado. Não retreina o modelo nem altera os pesos.',
+    descricao: 'Gera a previsão para as próximas 24 horas usando os dados já disponíveis e o modelo ativo. Não realiza ingestão nem retreina o modelo.',
     label:     'Previsão (inferência)',
     confirmaTexto: (siloNome: string) =>
       `Confirmar geração de PREVISÃO 24 HORAS para o silo "${siloNome}"?\n\nO modelo atual será usado para gerar as projeções das próximas 24 horas. Nenhum dado de treino será alterado.`,
@@ -169,7 +169,7 @@ export default function IaTreinamentoPage({ modo }: Props) {
         <div className="flex items-start gap-3 bg-amber-50 border border-amber-300 rounded-lg px-4 py-3 text-sm text-amber-800">
           <TriangleAlert size={18} className="text-amber-600 flex-shrink-0 mt-0.5" />
           <div>
-            <span className="font-semibold">Fine-tuning com warm start.</span> Ingesta as leituras das <span className="font-semibold">últimas 24 horas</span> e ajusta o modelo existente. Equivale ao retreino automático executado às 01:00 UTC.
+            <span className="font-semibold">Fine-tuning incremental.</span> Ingesta as leituras das <span className="font-semibold">últimas 24 horas</span> e ajusta o modelo existente treinando apenas sobre o comportamento mais recente, sem retreinar o histórico completo. Equivale ao retreino automático das 01:00 UTC.
           </div>
         </div>
       )}
