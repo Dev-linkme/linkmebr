@@ -226,6 +226,17 @@ export default function App() {
       </Route>
 
       <Route
+        path="/ia/treinamento-incremental"
+        element={
+          <ProtectedRoute perfis={['administrador_geral', 'administrador_empresa']}>
+            <AppLayout />
+          </ProtectedRoute>
+        }
+      >
+        <Route index element={<IaTreinamentoPage modo="incremental" />} />
+      </Route>
+
+      <Route
         path="/ia/previsao-24h"
         element={
           <ProtectedRoute perfis={['administrador_geral', 'administrador_empresa']}>

@@ -12,6 +12,7 @@
     "cadastros": "Records",
     "ia_gestao": "AI Model Management",
     "ia_treinamento_adicional": "Additional Training",
+    "ia_treinamento_incremental": "Incremental Training",
     "ia_previsao_24h": "24h Forecast",
     "ia_treinamento_total": "Full Training",
     "ia_previsao": "AI Forecast",

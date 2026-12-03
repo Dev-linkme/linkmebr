@@ -42,7 +42,7 @@ function MaeCell({ value, unit }: { value: number | null; unit: string }) {
 
 // ─── Page ─────────────────────────────────────────────────────────────────────
 
-interface Props { modo: 'bootstrap' | 'full' | 'inferencia'; }
+interface Props { modo: 'bootstrap' | 'full' | 'incremental' | 'inferencia'; }
 
 const MODO_CONFIG = {
   bootstrap: {
@@ -58,6 +58,13 @@ const MODO_CONFIG = {
     label:     'Adicional (full)',
     confirmaTexto: (siloNome: string) =>
       `Confirmar TREINAMENTO ADICIONAL para o silo "${siloNome}"?\n\nSerão ingestadas apenas as leituras novas e o modelo será retreinado. Duração estimada: 20–60 minutos.`,
+  },
+  incremental: {
+    titulo:    'Treinamento Incremental',
+    descricao: 'Ingesta as leituras das últimas 24 horas e ajusta o modelo existente com warm start, preservando o conhecimento acumulado. Equivale ao retreino diário automático. Use para forçar uma atualização imediata do modelo.',
+    label:     'Incremental (fine-tuning)',
+    confirmaTexto: (siloNome: string) =>
+      `Confirmar TREINAMENTO INCREMENTAL para o silo "${siloNome}"?\n\nAs leituras das últimas 24h serão ingestadas e o modelo será ajustado com os pesos atuais como ponto de partida. Duração estimada: 5–15 minutos.`,
   },
   inferencia: {
     titulo:    'Previsão 24 Horas',
@@ -158,6 +165,14 @@ export default function IaTreinamentoPage({ modo }: Props) {
           </div>
         </div>
       )}
+      {modo === 'incremental' && (
+        <div className="flex items-start gap-3 bg-amber-50 border border-amber-300 rounded-lg px-4 py-3 text-sm text-amber-800">
+          <TriangleAlert size={18} className="text-amber-600 flex-shrink-0 mt-0.5" />
+          <div>
+            <span className="font-semibold">Fine-tuning com warm start.</span> O modelo atual será ajustado com as leituras das últimas 24h. Equivale ao retreino automático executado às 01:00 UTC.
+          </div>
+        </div>
+      )}
       {modo === 'inferencia' && (
         <div className="flex items-start gap-3 bg-blue-50 border border-blue-200 rounded-lg px-4 py-3 text-sm text-blue-800">
           <TriangleAlert size={18} className="text-blue-500 flex-shrink-0 mt-0.5" />
@@ -202,7 +217,9 @@ export default function IaTreinamentoPage({ modo }: Props) {
                   ? 'bg-red-600 hover:bg-red-700'
                   : modo === 'inferencia'
                     ? 'bg-blue-600 hover:bg-blue-700'
-                    : 'bg-primary-600 hover:bg-primary-700'
+                    : modo === 'incremental'
+                      ? 'bg-amber-600 hover:bg-amber-700'
+                      : 'bg-primary-600 hover:bg-primary-700'
               }`}
             >
               <PlusCircle size={15} />
