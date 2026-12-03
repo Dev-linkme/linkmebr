@@ -61,7 +61,7 @@ const MODO_CONFIG = {
   },
   incremental: {
     titulo:    'Treinamento Incremental',
-    descricao: 'Ingesta as leituras das últimas 24 horas e ajusta o modelo existente com warm start, preservando o conhecimento acumulado. Equivale ao retreino diário automático. Use para forçar uma atualização imediata do modelo.',
+    descricao: 'Ingesta as leituras das últimas 24 horas e ajusta o modelo existente com warm start, preservando o conhecimento acumulado. Equivale ao retreino diário automático das 01:00 UTC. Use para forçar uma atualização imediata.',
     label:     'Incremental (fine-tuning)',
     confirmaTexto: (siloNome: string) =>
       `Confirmar TREINAMENTO INCREMENTAL para o silo "${siloNome}"?\n\nAs leituras das últimas 24h serão ingestadas e o modelo será ajustado com os pesos atuais como ponto de partida. Duração estimada: 5–15 minutos.`,
@@ -169,7 +169,7 @@ export default function IaTreinamentoPage({ modo }: Props) {
         <div className="flex items-start gap-3 bg-amber-50 border border-amber-300 rounded-lg px-4 py-3 text-sm text-amber-800">
           <TriangleAlert size={18} className="text-amber-600 flex-shrink-0 mt-0.5" />
           <div>
-            <span className="font-semibold">Fine-tuning com warm start.</span> O modelo atual será ajustado com as leituras das últimas 24h. Equivale ao retreino automático executado às 01:00 UTC.
+            <span className="font-semibold">Fine-tuning com warm start.</span> Ingesta as leituras das <span className="font-semibold">últimas 24 horas</span> e ajusta o modelo existente. Equivale ao retreino automático executado às 01:00 UTC.
           </div>
         </div>
       )}
